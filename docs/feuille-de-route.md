@@ -32,7 +32,7 @@ s'appliquent à tout ce qui suit.
 ### Utilisable par tous
 
 - Assistant de configuration pour les non-techniciens, qui remplacerait `config.local.json`. La page
-  `entrypoints/options/` est vide pour l'instant. La clé API serait dans `chrome.storage.local`.
+  `entrypoints/options/` est vide et exclue du build (balise `manifest.exclude`, à retirer le moment venu). La clé API serait dans `chrome.storage.local`.
 - Guide pas à pas pour obtenir la clé API, avec une estimation du coût par entretien.
 - Publication sur le Chrome Web Store.
 - Version Firefox : il faudrait notamment remplacer `chrome.offscreen`, que Firefox n'a pas.
