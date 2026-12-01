@@ -94,7 +94,7 @@ const config = JSON.parse(readFileSync('config.local.json', 'utf8')) as Record<s
 if (process.env.OTHERSELF_CONFIG) Object.assign(config, JSON.parse(readFileSync(process.env.OTHERSELF_CONFIG, 'utf8')) as Record<string, unknown>);
 const apiKey = String(config.openaiApiKey ?? '');
 if (!apiKey) throw new Error('openaiApiKey absent de config.local.json');
-const model = String(config.llmModel ?? 'gpt-5.6-luna');
+const model = String(config.llmModel ?? 'gpt-6-luna');
 const cv = typeof config.cv === 'string' ? readFileSync(config.cv, 'utf8') : '';
 const persona: Persona = {
   language: config.language === 'fr' ? 'fr' : 'en',
