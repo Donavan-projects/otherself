@@ -157,7 +157,8 @@ remet les fonctions d'origine et arrête les pistes ; la pause, elle, ne les arr
 | Synthèse vocale (Piper, modèle téléchargé une fois depuis Hugging Face), retour audio | Synthèse vocale OpenAI seulement si `ttsProvider` vaut `openai` (pas par défaut) |
 | Rendu de l'avatar (WebGL ou secours), marqueur IA, injection | |
 
-La clé API ne quitte jamais le document offscreen. Hugging Face ne sert qu'à télécharger le modèle de voix Piper, une
+La clé API reste dans les pages de l'extension, n'est envoyée qu'à OpenAI et n'est jamais transmise à la page de la
+plateforme. `LICENSE` et `THIRD_PARTY_NOTICES.md` sont copiés dans l'extension construite. Hugging Face ne sert qu'à télécharger le modèle de voix Piper, une
 fois, sans clé ni donnée de l'entretien ou du candidat (comme toute requête web, ce téléchargement fait connaître
 l'adresse IP) ; le modèle est ensuite gardé dans le stockage privé de l'extension et la synthèse se fait en local.
 

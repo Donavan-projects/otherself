@@ -38,6 +38,8 @@ s'appliquent à tout ce qui suit.
 - Version Firefox : il faudrait notamment remplacer `chrome.offscreen`, que Firefox n'a pas.
 - Lien vers une explication des droits des candidats face aux décisions automatisées (RGPD, AI Act), à faire vérifier
   juridiquement.
+- Modèle de Nova : remplacer autant que possible les pièces prédéfinies de VRoid par des pièces et des textures faites
+  maison.
 - Créateur d'avatar, uniquement avec des pièces qui ne viennent pas de VRoid Studio ([avatar.md](avatar.md)).
 
 ### Contenu et moteur

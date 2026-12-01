@@ -125,7 +125,8 @@ ainsi affaiblir la règle 5.
 
 La première version, plus stricte, donnait des réponses brèves, vagues et sans résultat chiffré. Après la refonte, les
 réponses comportementales sont passées de 17 à 41 mots. Elles durent environ 16 s, ce qui a été gardé : 20 à 30 s est un
-plafond, pas un objectif.
+plafond, pas un objectif. Les transitions restent rares et n'ouvrent pas systématiquement les réponses : une plateforme
+pourrait les compter comme des hésitations (non vérifié).
 
 ### Humour compté par le code
 
