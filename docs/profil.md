@@ -6,7 +6,7 @@ notes. Un CV seul suffit pour les questions factuelles (poste, outils, diplômes
 (« racontez une fois où… ») demandent des histoires.
 
 Ce modèle est aussi le **format interne du profil** : une source future (connecteur, conversion d'un CV en PDF ou d'un
-outil de notes, voir l'étape 6 de `docs/feuille-de-route.md`) devra produire ce même texte, que `lib/profile.ts`
+outil de notes, voir `docs/feuille-de-route.md`) devra produire ce même texte, que `lib/profile.ts`
 transmet tel quel au prompt.
 
 ## Règles

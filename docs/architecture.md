@@ -1,6 +1,16 @@
 # Architecture d'OtherSelf
 
-OtherSelf est une extension Chrome (Manifest V3, WXT) sans serveur. Elle travaille dans trois contextes :
+Vue d'ensemble. Les choix, les mesures et les solutions écartées sont détaillés par thème :
+
+- [capture-audio.md](capture-audio.md) : son du recruteur, écho ;
+- [voix.md](voix.md) : voix, silences, phrases d'attente ;
+- [moteur.md](moteur.md) : ouverture, prompt, LLM ;
+- [avatar.md](avatar.md) : avatar 3D, secours, états ;
+- [marqueur-ia.md](marqueur-ia.md) : marquage et voyant ;
+- [injection.md](injection.md) : caméra et micro injectés, pause, rythme du dessin, tests.
+
+OtherSelf est une extension Chromium (Manifest V3, WXT) sans serveur. Firefox n'est pas pris en charge aujourd'hui : les
+scripts de build existent, mais le code dépend de `chrome.offscreen`. L'extension travaille dans trois contextes :
 
 - les **pages de l'extension** : le popup, qui prépare l'avatar et lance tout le reste ;
 - l'**onglet de l'entretien**, où un script injecté à la demande remplace la caméra et le micro, et où un pont relaie
@@ -11,12 +21,20 @@ Seules la transcription et la rédaction des réponses passent par l'API OpenAI 
 voix est synthétisée en local par Piper : seul son modèle est téléchargé, une fois, depuis Hugging Face, sans qu'aucune
 donnée de l'entretien ni du candidat soit envoyée.
 
+L'extension doit rester utilisable sur une machine modeste (ordinateur portable de quelques années). Le VAD, Piper et le
+rendu de l'avatar sont les seuls traitements lourds exécutés localement. Sans GPU utilisable par le navigateur, l'avatar
+de secours remplace le 3D. Le document offscreen n'est pas isolé (cross-origin), mais Piper utilise quand même plusieurs
+threads (voir [voix.md](voix.md)).
+
+`entrypoints/background.ts` est vide : le popup et la page recruteur lancent l'activation (`lib/activation.ts`), et les
+appels à l'API partent du document offscreen.
+
 ## Vue d'ensemble
 
 ```mermaid
 flowchart TB
   subgraph EXT["Extension"]
-    POPUP["Popup<br/>Activer / Désactiver"]
+    POPUP["Popup<br/>Activer / Pause / Retirer"]
     PREP["Préparation de l'avatar<br/>avatar-assets.ts · vrm-assets.ts"]
     subgraph OFF["Document offscreen : pipeline voix"]
       VAD["Détection de parole<br/>Silero VAD"]
@@ -95,11 +113,11 @@ moteur conversationnel par un contrat (`lib/engine.ts`) : voir [moteur.md](moteu
 - **Transcription** : session Realtime d'OpenAI (`gpt-live-transcribe`), alimentée pendant que le recruteur parle ; repli
   sur `/v1/audio/transcriptions` (`gpt-transcribe`) (`lib/stt.ts`).
 - **Réponse** : le moteur conversationnel (`lib/llm-engine.ts`) reçoit la transcription et rend le texte en flux :
-  Chat Completions en streaming (`gpt-5.6-luna`), avec un prompt système qui contient le profil (reçu par
+  Chat Completions en streaming (`gpt-6-luna` par défaut), avec un prompt système qui contient le profil (reçu par
   `lib/profile.ts`) et interdit d'inventer (`lib/llm.ts`, `lib/prompt.ts`). Le tour de parole découpe ce flux en
   phrases pour la voix et calcule les états de l'avatar.
-- **Synthèse vocale** : Piper en WebAssembly dans un worker (`lib/tts.ts`), morceau par morceau au fil du streaming
-  (`lib/chunks.ts`), voix normalisée à −18 dBFS. Le modèle de voix est téléchargé une seule fois depuis Hugging Face
+- **Synthèse vocale** : Piper en WebAssembly dans des workers (`lib/tts.ts`, deux voix en parallèle si la machine le
+  permet), phrase par phrase au fil du streaming (`lib/chunks.ts`), voix normalisée à −18 dBFS. Le modèle de voix est téléchargé une seule fois depuis Hugging Face
   (simple téléchargement de fichier, aucune donnée de l'entretien ni du candidat envoyée), puis gardé dans le stockage
   privé de l'extension ; la synthèse se fait ensuite entièrement en local.
 - **Révélation et déclaration** : à la fin de la première prise de parole du recruteur, l'avatar annonce qu'il est une
@@ -126,8 +144,9 @@ Dans la page (`lib/inject.ts`), à la première demande de caméra :
 
 `lib/inject.ts` remplace `getUserMedia` et `enumerateDevices` dans l'onglet, et propose un faux périphérique « Avatar IA
 – OtherSelf ». La caméra est le canvas capturé à 30 images/s (`captureStream`). Le micro est une piste Web Audio où
-`lib/page-audio.ts` joue la voix de l'avatar. La plateforme reçoit des pistes ordinaires. Désactiver l'extension remet
-les fonctions d'origine et coupe les pistes.
+`lib/page-audio.ts` joue la voix de l'avatar. La plateforme reçoit des pistes ordinaires. « Retirer complètement »
+remet les fonctions d'origine et arrête les pistes ; la pause, elle, ne les arrête jamais
+([injection.md](injection.md)).
 
 ### Ce qui reste local, ce qui passe par OpenAI
 
@@ -186,19 +205,30 @@ fermeture. Les formes s'enchaînent donc sans saut.
 
 ### Yeux, tête, corps
 
-- **Clignements** : toutes les 2,5 à 6 s, yeux fermés 110 ms, parfois deux de suite (15 %, 180 ms d'écart). L'avatar VRM
+Les réglages qui dépendent de l'état sont dans `STATE_STYLES` (`lib/avatar-states.ts`) ; le choix des états est décrit
+dans [avatar.md](avatar.md).
+
+| État | Clignements | Saccades : intervalle, amplitude (côté / haut-bas) | Coup d'œil | Respiration |
+| --- | --- | --- | --- | --- |
+| Inactif | 2,5 à 6 s | 1,2 à 3,5 s, 3° / 1,8° | 30 % | 12 par minute |
+| Écoute | 2,8 à 6,5 s | 1,5 à 4 s, 0,6° / 0,4° | jamais | ≈ 14 par minute |
+| Réflexion | 3,5 à 7 s | 1,2 à 3,5 s, 0,5° / 0,4°, regard posé de côté | jamais | ≈ 14 par minute |
+| Parole | 2,5 à 6 s | 1,2 à 3,5 s, 1° / 0,7° | 8 % | ≈ 19 par minute, jusqu'à 24 selon la voix |
+
+- **Clignements** : yeux fermés 110 ms, parfois deux de suite (15 %, 180 ms d'écart). L'avatar VRM
   ferme les paupières en 25 ms environ et les rouvre en 50 ms (expression `blink`).
-- **Regard** : vers la caméra, par les os des yeux du modèle. Toutes les 1,2 à 3,5 s, une petite saccade (jusqu'à 1,5°
-  horizontalement et 1° verticalement). Une fois sur sept environ, un bref coup d'œil de côté et vers le haut (5 à 9°,
-  1 à 5°), comme pour réfléchir, pendant 0,5 à 1,1 s. Les yeux se déplacent en une trentaine de millisecondes.
-- **Tête** : dérive lente au repos (sinusoïdes de 0,04 à 0,3 Hz, jusqu'à 2,2° de rotation, 1,4° d'inclinaison avant,
-  1,2° de côté). Elle suit un peu le regard et, quand l'avatar parle, ajoute de légers hochements (1,6 à 2,7 Hz). Le
-  mouvement est réparti entre le cou (40 %) et la tête (60 %).
-- **Respiration** : environ 14 respirations par minute au repos, 19 en parlant. La poitrine se soulève (jusqu'à 0,9°),
+- **Regard** : vers la caméra, par les os des yeux du modèle, avec de petites saccades ; en réflexion, il est posé de
+  côté et vers le haut. Le coup d'œil est un bref regard de côté et vers le haut (5 à 9°, 1 à 5°), pendant 0,5 à 1,1 s.
+  Les yeux se déplacent en une trentaine de millisecondes.
+- **Tête** : dérive lente (sinusoïdes de 0,04 à 0,3 Hz, jusqu'à 2,2° de rotation, 1,4° d'inclinaison avant, 1,2° de
+  côté), réduite en écoute et en réflexion. Elle suit un peu le regard. Elle s'incline et hoche aux courtes pauses quand
+  l'avatar écoute ; des mouvements plus rapides s'ajoutent quand il parle. Le mouvement est réparti entre le cou (40 %)
+  et la tête (60 %).
+- **Respiration** : rythme selon l'état. La poitrine se soulève (jusqu'à 0,9°),
   les épaules montent de 0,7°, et les bras compensent pour que les mains ne bougent pas. Le buste se balance très
   légèrement (moins de 1°).
 - **Pose des bras** : VRoid exporte en T-pose ; les bras sont baissés le long du corps (72°), coudes à peine pliés.
-- **Cheveux** : physique du modèle (spring bones VRM, 73 articulations), mise à jour à chaque image. Avant la première
+- **Cheveux** : physique du modèle (spring bones VRM, 69 articulations), mise à jour à chaque image. Avant la première
   image, 60 images de physique laissent les cheveux retomber depuis la T-pose.
 
 ### Partagé avec l'avatar de secours, propre au VRM
