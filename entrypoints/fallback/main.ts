@@ -1,4 +1,4 @@
-// Génération des images de l'avatar de secours (sous-étape 3e), pilotée par scripts/render-fallback.ts
+// Génération des images de l'avatar de secours, pilotée par scripts/render-fallback.ts
 // (npm run vrm -- fallback) : rend avatar/otherself.vrm avec le GPU de la machine, au cadrage du plan serré, sur fond
 // transparent et sans marqueur, dans une pose figée (état inactif, tête immobile). Rendus : personnage au repos, cinq
 // formes de bouche, yeux fermés et regard de côté. Les zones de la bouche et des yeux sont trouvées par différence avec

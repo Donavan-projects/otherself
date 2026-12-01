@@ -11,7 +11,7 @@ const LANGUAGE_NAME: Record<Language, string> = { en: 'English', fr: 'French' };
 
 /**
  * Humour (section « Ton ») : au plus une remarque par entretien, compte tenu par le code et non par le modèle. Le
- * modèle ouvre la phrase de sa remarque par HUMOR_MARK ; Conversation retire le signe avant la voix, la transcription
+ * modèle ouvre la phrase de sa remarque par HUMOR_MARK ; lib/llm-engine.ts retire le signe avant la voix, la transcription
  * et l'historique, et dès qu'il l'a vu, la note placée avant chaque tour (humorNote) dit « déjà utilisée ».
  */
 export const HUMOR_MARK = '§';

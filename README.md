@@ -51,7 +51,7 @@ flowchart LR
   M -->|"caméra et micro injectés"| P
 ```
 
-La voix est synthétisée en local, dans le navigateur, par Piper : seul le modèle de voix est téléchargé, une fois, depuis Hugging Face, et aucune donnée de l'entretien ni du candidat ne lui est envoyée. Seules la transcription et la rédaction des réponses passent par l'API OpenAI. L'état de Nova (écoute, réflexion, parole, pause) est décidé à un seul endroit, puis suivi par le rendu ; le marqueur IA est peint en dernier dans l'image envoyée, la plateforme ne peut pas le masquer.
+La voix est synthétisée en local, dans le navigateur, par Piper : seul le modèle de voix est téléchargé, une fois, depuis Hugging Face, et aucune donnée de l'entretien ni du candidat ne lui est envoyée. Par défaut, seules la transcription et la rédaction des réponses passent par l'API OpenAI. L'état de Nova (écoute, réflexion, parole, pause) est décidé à un seul endroit, puis suivi par le rendu ; le marqueur IA est peint en dernier dans l'image envoyée, la plateforme ne peut pas le masquer.
 
 Détail des composants, de ce qui reste local et de l'animation de l'avatar : [docs/architecture.md](docs/architecture.md).
 

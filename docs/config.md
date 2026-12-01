@@ -37,7 +37,7 @@ Les chemins sont relatifs à la racine du projet. Les fichiers sont copiés dans
 | `silenceMs` | millisecondes | Silence après lequel le recruteur est considéré comme ayant fini sa question | `800` |
 | `bargeInMs` | millisecondes | Parole continue du recruteur par-dessus la voix de l'avatar nécessaire pour l'interrompre. En dessous, la prise de parole est ignorée (écho ou bruit probable) | `600` |
 | `sttModel` | modèle OpenAI | Transcription en flux (session Realtime) | `gpt-live-transcribe` |
-| `llmModel` | modèle OpenAI | Réponses en streaming, sans raisonnement. Par défaut depuis le 20/11 : premier mot en 0,6 à 2,0 s en entretien (médiane 0,9 s), qualité égale à `gpt-5.6-luna` au banc du prompt, prix plus bas (le 28/10, son premier mot variait de 1 à 14 s) | `gpt-6-luna` |
+| `llmModel` | modèle OpenAI | Réponses en streaming, sans raisonnement. Par défaut depuis le 20/11 : premier mot en 0,6 à 2,0 s en entretien (médiane 0,9 s), qualité égale à `gpt-5.6-luna` au banc du prompt, prix plus bas (le 28/10, son premier mot variait de 5 à 14 s, puis de 1 à 3,5 s quelques minutes plus tard) | `gpt-6-luna` |
 | `testAudio` | mp3, ogg, wav, webm, m4a | Banc d'essai `rehearsal?inject` uniquement : son joué en boucle par le micro injecté | Bip de 440 Hz chaque seconde |
 
 ## Voix
@@ -48,13 +48,13 @@ Licences vérifiées pour une vidéo publiée. Vitesse mesurée en WebAssembly s
 | --- | --- | --- | --- |
 | `en_US-ljspeech-medium` | féminine | domaine public (LJ Speech) | ≈ 0,35 |
 | `en_US-joe-medium` | masculine | CC0 pour le jeu `joe`, mais voix **affinée à partir de `lessac`** (jeu Lessac, licence Blizzard 2013, recherche) : **à éviter pour toute publication** | ≈ 0,2 |
-| `en_US-norman-medium` | masculine | domaine public (LibriVox), entraînée de zéro : **voix masculine la plus sûre pour une vidéo publiée** | non mesurée (même taille que joe) |
+| `en_US-norman-medium` | masculine | domaine public (LibriVox), entraînée de zéro : **voix masculine la plus sûre pour une vidéo publiée** | 0,15 à 0,20 |
 | `en_US-john-medium` | masculine | domaine public (LibriVox), affinée à partir de `kristin` (LibriVox) | non mesurée (même taille que joe) |
 | `en_US-ljspeech-high` | féminine | domaine public | 1,25 à 2,7 : **trop lente** pour répondre en direct |
 
 À éviter pour une vidéo publiée : `en_US-ryan-*` et `en_US-hfc_*` (CC BY-NC-SA, usage non commercial), `en_US-lessac-*` (licence Blizzard 2013, recherche).
 
-Depuis l'étape 4, `testAudio` ne sert plus sur la plateforme : le micro injecté porte la voix générée.
+`testAudio` ne sert pas sur la plateforme : le micro injecté y porte la voix générée. Choix, mesures et moteurs de voix écartés : [voix.md](voix.md).
 
 ## Surcharges (tournage)
 

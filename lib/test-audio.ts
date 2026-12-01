@@ -1,5 +1,5 @@
-// Source provisoire du micro injecté : son préenregistré en boucle (testAudio dans
-// config.local.json) ou bip de 440 Hz. À remplacer par la voix générée à l'étape 4.
+// Source de test du micro injecté, pour rehearsal?inject seulement : son préenregistré en boucle (testAudio dans
+// config.local.json) ou bip de 440 Hz. Sur une plateforme, le micro porte la voix générée.
 
 import { createLogger } from './log';
 

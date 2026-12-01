@@ -1,6 +1,6 @@
 // Préparation de l'avatar 3D (VRM) dans une page de l'extension : lit avatar/otherself.vrm (allégé par
 // npm run vrm), calcule le cadrage (plan serré, lib/vrm-frame.ts), rastérise le fond. La page de la plateforme ne reçoit
-// que le modèle et des images (jamais la configuration ni la clé API). Pas de slogan sur la veste depuis la sous-étape 3b.
+// que le modèle et des images (jamais la configuration ni la clé API).
 
 import { AVATAR_HEIGHT, AVATAR_WIDTH } from './avatar';
 import { fetchText, rasterize, toBlob } from './avatar-assets';

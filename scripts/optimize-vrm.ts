@@ -25,14 +25,14 @@ const DEFAULT_DESTINATION = 'avatar/otherself.vrm';
 const DROPPED_MATERIALS = [/Bottoms/i, /Shoes/i];
 const MAX_TEXTURE_SIZE = 1024;
 /**
- * Cordons de la capuche retirés : ils pendent au milieu du torse, devant le slogan (lib/vrm-assets.ts).
+ * Cordons de la capuche retirés : ils pendent au milieu du torse, devant la veste.
  * Repérés comme petites pièces séparées du haut (moins de 64 sommets), devant le torse, près du milieu, dans sa
  * moitié haute. Désactivé pour l'androïde (veste sans capuche) : la règle pourrait retirer la languette du col.
  */
 const REMOVE_DRAWSTRINGS = false;
 /**
  * Morph targets gardés même si aucune expression ne les utilise : sourcils seuls de VRoid (Fcl_BRW_*), pour
- * remplacer angry en réflexion (étape 2), qui plisse aussi les yeux et abaisse la bouche.
+ * remplacer angry en réflexion, qui plisse aussi les yeux et abaisse la bouche.
  */
 const KEPT_MORPHS = [/^Fcl_BRW_/];
 const TOPS_MATERIAL = /Tops/i;

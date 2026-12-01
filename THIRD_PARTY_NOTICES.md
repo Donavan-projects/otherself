@@ -52,7 +52,7 @@ Le marquage « IA » est dessiné par le code en DejaVu Sans Mono Bold (voir ci-
 
 Non distribués avec l'extension : appelés directement depuis le navigateur avec la clé API de l'utilisateur, à ses frais.
 
-- OpenAI : transcription (`gpt-live-transcribe`), réponses (`gpt-5.6-luna` par défaut) et, en option, synthèse vocale
+- OpenAI : transcription (`gpt-live-transcribe`), réponses (`gpt-6-luna` par défaut) et, en option, synthèse vocale
   (`gpt-4o-mini-tts`, voix `ash` du personnage).
 - Hugging Face : téléchargement du modèle de voix Piper ci-dessus, une seule fois, sans clé ni donnée de l'entretien ou
   du candidat ; la synthèse vocale se fait ensuite en local, dans le navigateur.

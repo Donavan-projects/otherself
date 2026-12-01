@@ -5,7 +5,7 @@
 import { AVATAR_HEIGHT } from './avatar';
 
 /**
- * Plan serré (tête et épaules, 3b) : angle de vue étroit plutôt que caméra rapprochée, pour ne pas déformer le
+ * Plan serré (tête et épaules) : angle de vue étroit plutôt que caméra rapprochée, pour ne pas déformer le
  * visage. 10,8° à environ 3,4 m (androïde) : même distance qu'en plan large (18°), image ≈ 1,67 fois plus grande.
  */
 export const VRM_FOV = 10.8;
@@ -13,7 +13,7 @@ export const VRM_FOV = 10.8;
 export const VRM_HEAD_TOP = 54;
 /**
  * Centre de la languette du col dans le cadre (pixels) : sous la coupe du cadrage automatique de Meet (vue partagée :
- * y 0 à ≈ 536 gardés), avec marge, pour le badge IA et le voyant d'état (3c).
+ * y 0 à ≈ 536 gardés), avec marge, pour le marqueur IA.
  */
 export const VRM_COLLAR_Y = 470;
 /** Hauteur placée entre deux os du squelette humanoïde (fraction at de from vers to), en pose de repos. */

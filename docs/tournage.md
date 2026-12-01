@@ -45,7 +45,8 @@ toute la prise.
    choisi, les fichiers vont dans les téléchargements.
 5. **Démarrer l'entretien** avec « Enregistrer la prise » coché. À la fin (dernière réplique, réponse et 4 s), les
    fichiers sont écrits ; « Arrêter » termine la prise plus tôt.
-6. **Rendre les vidéos** : `npm run rendu:prise -- local/prises/prise-AAAAMMJJ-HHMMSS` (ou page
+6. **Rendre les vidéos** : `npm run rendu:prise -- local/prises/prise-AAAAMMJJ-HHMMSS` (après `npm run build` ; `--remplacer` efface les
+   vidéos existantes, `--images 15,62` extrait des images de contrôle ; aucun appel à une API) (ou page
    `render.html`, bouton « Dossier des prises… »). Quelques minutes, hors temps réel.
 
 **La vidéo est un nouveau rendu de la prise, pas l'image envoyée en direct.** Pendant l'entretien, aucune vidéo n'est
@@ -56,7 +57,10 @@ Encoder trois vidéos pendant que l'avatar synthétise sa voix et dessine le ren
 page `render.html` (Chromium sans interface, GPU) refait les images à 30 images/s exactes d'un temps virtuel, **par la
 même logique et le même code qu'en injection** (`lib/avatar-frames.ts` : avatar 3D, marqueur IA peint en dernier,
 image de pause ; même graine, mêmes états aux mêmes instants), la bouche pilotée par la voix enregistrée ; le
-recruteur par le même dessin (`entrypoints/recruiter/visual.ts`) piloté par sa voix enregistrée. Ce qu'un
+recruteur par le même dessin (`entrypoints/recruiter/visual.ts`) piloté par sa voix enregistrée. Les clignements et les
+saccades sont tirés dans l'ordre de leurs heures prévues, pas image par image (`lib/render-random.ts`) : ils restent
+donc identiques à ceux du direct. Les vidéos sont encodées par WebCodecs (VP8, Opus) et écrites en WebM sans dépendance
+(`entrypoints/render/webm.ts`). Ce qu'un
 interlocuteur réel aurait vu en direct suit les mêmes règles, mais son image dépendait de la charge de la machine.
 
 Fichiers d'une prise (`prise-AAAAMMJJ-HHMMSS…`, heure UTC) :
@@ -79,10 +83,14 @@ Logs utiles (console de la page) : `[recruteur]` (début de chaque réponse, plu
 si le recruteur enchaîne trop tôt), `[tts] silences de la réponse …` (silences mesurés par l'extension et leur
 cause), `[prise]` (pistes, fichiers écrits).
 
-Prise automatique (Claude Code, sans intervention) : Chromium sans interface avec le GPU, l'option de test
+Prise automatique, sans intervention (manuelle à lancer, payante) :
+`npm run build && npm run bench:recruteur -- --patience patient --prise` (aussi `--tours n`, `--charge n`,
+`--plafond 30`, `--sortie fichier.json` ; le plafond compte les appels au LLM, pas la transcription). Chromium sans interface avec le GPU, l'option de test
 `--auto-accept-this-tab-capture` (partage de l'onglet accepté sans fenêtre), les fichiers déposés directement dans
 `local/prises/` ; appels OpenAI facturés sur la clé de `config.local.json` (quelques centimes par prise). Toujours un
-profil Chromium neuf : un profil réutilisé rouvre les onglets des passages précédents, qui tournent alors en double.
+profil Chromium neuf : un profil réutilisé rouvre les onglets des passages précédents, qui tournent alors en double et
+font des appels payants en plus. `scripts/bench-chromium.ts` l'impose, limite le banc à une seule page et plafonne les
+appels au LLM.
 
 ## Plateforme réelle avec OBS
 
@@ -128,7 +136,8 @@ Tout l'écran est capturé, même si seules deux zones sont gardées au montage 
 2. Popup → « Activer sur cet onglet », puis bouton OtherSelf dans la page : partager l'onglet avec son son.
 3. Rejoindre l'entretien (la plateforme demande alors la caméra et le micro).
 4. Rouvrir le popup → « Aperçu de l'avatar » : une fenêtre Picture-in-Picture montre le flux vidéo envoyé à la
-   plateforme, à l'endroit (la vignette de la plateforme est souvent en miroir), sans son.
+   plateforme, à l'endroit (la vignette de la plateforme est souvent en miroir), sans son. Seul un clic dans le popup
+   peut l'ouvrir : Chrome transmet ce geste au script injecté.
 5. Agrandir la fenêtre d'aperçu par un coin et la placer à côté de l'onglet, sans chevauchement. Éloigner la souris :
    les commandes de la fenêtre disparaissent. Chrome affiche l'adresse du site en haut à gauche : la rogner (voir plus bas).
 6. Vérifier dans la console de l'onglet la ligne « rendu : avatar 3D (VRM) » (et non « avatar de secours »), et dans
