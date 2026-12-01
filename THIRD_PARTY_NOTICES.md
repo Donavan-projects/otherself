@@ -11,7 +11,7 @@ composants suivants. Ceux marqués « embarqué » font partie de l'extension co
 | [@diffusionstudio/piper-wasm](https://github.com/diffusion-studio/piper-wasm) (Konstantin Paulus, Diffusion Studio) | compilation WebAssembly de piper-phonemize et eSpeak NG | MIT (déclarée dans `package.json`, sans fichier de licence publié) | embarqué |
 | [@mintplex-labs/piper-tts-web](https://github.com/Mintplex-Labs/piper-tts-web) (Mintplex Labs) | synthèse Piper dans le navigateur | MIT (déclarée dans `package.json`, sans fichier de licence publié) | embarqué |
 | [Piper](https://github.com/rhasspy/piper) (Michael Hansen) | moteur de synthèse et format des voix | MIT | format utilisé |
-| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (Microsoft) | exécution des modèles (VAD, voix) | MIT | embarqué |
+| [ONNX Runtime Web](https://onnxruntime.ai/) (Microsoft) | exécution des modèles (VAD, voix) | MIT | embarqué |
 | [Silero VAD](https://github.com/snakers4/silero-vad) v5 (Silero Team) | détection de parole (`vendor/silero_vad_v5.onnx`) | MIT | embarqué |
 | [@ricky0123/vad-web](https://github.com/ricky0123/vad) | source du fichier `silero_vad_v5.onnx` utilisé | ISC | fichier modèle repris |
 | [DejaVu Sans Mono](https://dejavu-fonts.github.io/) Bold (Bitstream, Inc. ; modifications DejaVu dans le domaine public) | police du marquage « IA » imprimé sur la veste de l'avatar (`public/fonts/DejaVuSansMono-Bold.ttf`, inchangée, texte de licence dans `public/fonts/DejaVu-LICENSE.txt`) | Bitstream Vera Fonts License | embarqué |
