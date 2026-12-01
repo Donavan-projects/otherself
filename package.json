@@ -1,9 +1,9 @@
 {
   "name": "otherself",
-  "description": "Extension OtherSelf : répondre à un entretien automatisé par son propre avatar IA, clairement identifié.",
+  "description": "Extension OtherSelf : une présence clairement artificielle qui vous représente en visioconférence. Prototype démontré sur l'entretien d'embauche automatisé.",
   "private": true,
   "license": "GPL-3.0-or-later",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
