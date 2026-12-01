@@ -17,7 +17,7 @@ scripts de build existent, mais le code dépend de `chrome.offscreen`. L'extensi
   le son ;
 - le **document offscreen** de l'extension, qui fait tourner le pipeline voix.
 
-Seules la transcription et la rédaction des réponses passent par l'API OpenAI ; le reste tourne dans le navigateur. La
+Par défaut, seules la transcription et la rédaction des réponses passent par l'API OpenAI ; le reste tourne dans le navigateur. La
 voix est synthétisée en local par Piper : seul son modèle est téléchargé, une fois, depuis Hugging Face, sans qu'aucune
 donnée de l'entretien ni du candidat soit envoyée.
 
