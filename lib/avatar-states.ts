@@ -1,4 +1,4 @@
-// États de l'avatar (étape 2 de docs/feuille-de-route.md) et table unique de leurs réglages.
+// États de l'avatar (docs/avatar.md) et table unique de leurs réglages.
 // L'état est décidé par lib/conversation.ts (document offscreen), seule source de vérité, puis
 // transmis à la page par le pont ; le rendu (lib/avatar-vrm.ts, lib/avatar.ts pour l'avatar
 // de secours) ne fait que réagir. Sans dépendance : utilisé par l'offscreen, la page et les pages de test.
@@ -86,7 +86,7 @@ export const MARKING = {
   inkAlpha: 0.78,
   /** Bords adoucis du marquage (flou appliqué une fois par le popup, pixels) : netteté proche du rendu 3D. */
   inkBlur: 0.5,
-  /** Avatar 3D : centre de la languette (relevé sur le personnage posé, plan serré de 3b) et contour de la languette
+  /** Avatar 3D : centre de la languette (relevé sur le personnage posé, plan serré) et contour de la languette
    * (coins relatifs au centre, pixels), centre du marquage juste à côté. */
   tab: { x: 578, y: 470, corners: [[-4, -11], [13, -10], [5, 10], [-15, 8]] as const },
   /** Centre du marquage au repos : à côté de la languette, sur le panneau de poitrine, entre les coutures de la veste

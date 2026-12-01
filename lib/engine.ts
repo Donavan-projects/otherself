@@ -1,5 +1,4 @@
-// Contrat entre le moteur conversationnel et le reste de l'extension (étape 6 de docs/feuille-de-route.md, détail
-// dans docs/moteur.md). Un seul fichier de types, sans code.
+// Contrat entre le moteur conversationnel et le reste de l'extension (détail dans docs/moteur.md). Un seul fichier de types, sans code.
 //
 //   son du recruteur → [tour de parole, extension] → HeardTurn → [moteur] → texte en flux → [tour de parole]
 //   → voix phrase par phrase + RenderEvent → [rendu, page]

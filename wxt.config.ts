@@ -157,7 +157,7 @@ export default defineConfig({
       if (typeof background === 'string' && !existsSync(resolve(root, 'avatar/fonds', `${basename(background)}.svg`))) {
         warn(`${LOCAL_CONFIG} : "background" introuvable (avatar/fonds/${background}.svg)`);
       }
-      // Champs de l'ancien personnage SVG (retiré à la sous-étape 3e) : sans effet.
+      // Champs de l'ancien personnage SVG (retiré) : sans effet.
       for (const field of ['avatar', 'palette', 'hairstyle', 'accessories']) {
         if (config?.[field] !== undefined) warn(`${LOCAL_CONFIG} : champ "${field}" ignoré (personnage SVG retiré), à retirer`);
       }

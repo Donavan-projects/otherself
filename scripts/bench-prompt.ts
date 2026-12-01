@@ -1,9 +1,9 @@
-// Banc du prompt en texte seul (étape 4) : un entretien de questions envoyé au LLM avec le vrai profil du candidat,
+// Banc du prompt en texte seul (docs/moteur.md) : un entretien de questions envoyé au LLM avec le vrai profil du candidat,
 // sans voix ni plateforme, pour comparer deux versions du prompt système. Script MANUEL, payant (clé OpenAI de
 // config.local.json, quelques centimes par passage) :
 //   npm run bench:prompt -- [--ref main] [--runs 2] [--no-judge]
 // Compare le prompt de la révision --ref (par défaut main) à celui de l'arbre de travail. Chaque passage est un
-// entretien continu (historique des 12 derniers messages, comme lib/conversation.ts). Un juge LLM relève, pour chaque
+// entretien continu (historique des 12 derniers messages, comme lib/llm-engine.ts). Un juge LLM relève, pour chaque
 // réponse, les inventions par rapport au profil, l'humour, la structure et la perspective ; c'est une aide à la
 // relecture, pas une vérité.
 // Le rapport (local/bench-prompt/, ignoré par git) contient le profil et les réponses : il ne doit jamais être commité.
@@ -53,7 +53,7 @@ interface Persona {
 }
 interface PromptModule {
   systemPrompt: (...args: never[]) => string;
-  /** Humour compté par le code (après l'étape 4) : même logique que lib/conversation.ts. */
+  /** Humour compté par le code : même logique que lib/llm-engine.ts. */
   humorNote?: (used: boolean) => string;
   stripHumorMark?: (text: string) => { text: string; marked: boolean };
   disclosureText?: (...args: never[]) => string;

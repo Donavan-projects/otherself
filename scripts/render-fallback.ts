@@ -1,4 +1,4 @@
-// Génère les images de l'avatar de secours depuis le modèle 3D (sous-étape 3e). Script MANUEL :
+// Génère les images de l'avatar de secours depuis le modèle 3D (docs/avatar.md). Script MANUEL :
 //   npm run build && npm run vrm -- fallback
 // Ouvre le build de production (.output/chrome-mv3) dans un Chromium sans interface, avec le GPU de la machine, sur la
 // page fallback.html (entrypoints/fallback/), qui rend avatar/otherself.vrm et renvoie images et positions. Écrit

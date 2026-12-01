@@ -1,4 +1,4 @@
-// Avatar de secours (sous-étape 3e) : images rendues à l'avance depuis le modèle 3D (npm run vrm -- fallback,
+// Avatar de secours (docs/avatar.md) : images rendues à l'avance depuis le modèle 3D (npm run vrm -- fallback,
 // entrypoints/fallback/), dans avatar/secours/, copiées dans le build (avatar-secours/). Le popup compose le fond et le
 // personnage, et fournit au rendu (lib/avatar.ts, AvatarRenderer) les zones des yeux et de la bouche et la position
 // du marqueur IA relevée sur le modèle au repos. Pages de l'extension seulement.

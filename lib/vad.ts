@@ -24,7 +24,8 @@ const REPORT_INTERVAL_MS = 10000;
 /** À appeler avant toute session ONNX : fichiers WASM servis par l'extension, un seul thread. */
 export function configureOnnxRuntime() {
   ort.env.wasm.wasmPaths = localUrl('/vendor/ort/');
-  // Pas de SharedArrayBuffer dans une page d'extension non isolée : un seul thread.
+  // Un seul thread, par choix. SharedArrayBuffer existe même dans une page d'extension non isolée (voir limitThreads
+  // dans lib/tts.worker.ts).
   ort.env.wasm.numThreads = 1;
 }
 
