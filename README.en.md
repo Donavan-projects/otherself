@@ -51,7 +51,7 @@ flowchart LR
   M -->|"injected camera and microphone"| P
 ```
 
-The voice is synthesized locally, in the browser, by Piper: only the voice model is downloaded, once, from Hugging Face, and no interview or candidate data is sent to it. Only transcription and answer writing go through the OpenAI API. Nova's state (listening, thinking, speaking, paused) is decided in a single place, then followed by the rendering; the AI marker is painted last into the outgoing frame, so the platform cannot hide it.
+The voice is synthesized locally, in the browser, by Piper: only the voice model is downloaded, once, from Hugging Face, and no interview or candidate data is sent to it. By default, only transcription and answer writing go through the OpenAI API. Nova's state (listening, thinking, speaking, paused) is decided in a single place, then followed by the rendering; the AI marker is painted last into the outgoing frame, so the platform cannot hide it.
 
 Details of the components, of what stays local and of the avatar animation: [docs/architecture.md](docs/architecture.md) (in French).
 
